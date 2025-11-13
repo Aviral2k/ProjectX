@@ -29,31 +29,30 @@ The focus is integration and rendering. UI is intentionally minimal and code is 
 /web                         # TypeScript web viewer
 ```
 
-## Android: Build and Run
+## Quick Start
 
-1) Prerequisites:
-- Android Studio Ladybug or newer
-- NDK + CMake installed from SDK Manager
-- OpenCV Android SDK downloaded (https://opencv.org/releases/) and unzipped
+**For detailed setup instructions, see [SETUP.md](SETUP.md)**
 
-2) Configure OpenCV path:
-- Set environment variable `OPENCV_ANDROID_SDK` to the absolute path of the unzipped OpenCV Android SDK, e.g.:
-  - macOS/Linux:
-    - `export OPENCV_ANDROID_SDK=/absolute/path/to/OpenCV-android-sdk`
-  - Windows:
-    - Set it in System Environment Variables to something like `C:\OpenCV-android-sdk`
+### Android: Build and Run
 
-3) Open the project in Android Studio:
-- File → Open → choose this project folder
-- Let Gradle sync and CMake configure
+1. **Prerequisites:**
+   - Android Studio (Hedgehog | 2023.1.1 or later)
+   - NDK + CMake installed from SDK Manager
+   - OpenCV Android SDK (optional but recommended) - download from https://opencv.org/releases/
 
-4) Run on a device:
-- Connect a physical Android device (recommended) or use an emulator that supports camera passthrough
-- Build/Run the `app` module
+2. **Open in Android Studio:**
+   - File → Open → choose this project folder
+   - Install required SDK components (Tools → SDK Manager)
+   - Set `OPENCV_ANDROID_SDK` environment variable if using OpenCV
+   - Sync Gradle (File → Sync Project with Gradle Files)
 
-Notes:
-- If CMake cannot find OpenCV, update `jni/CMakeLists.txt` to point directly to your `OpenCVConfig.cmake` or link libs from `sdk/native/libs` and include headers from `sdk/native/jni/include`.
-- The code is structured to gracefully compile without OpenCV by defining `NO_OPENCV` (see `jni/CMakeLists.txt` option); processing will then pass-through.
+3. **Run:**
+   - Connect device/emulator
+   - Click Run button
+
+**Note:** The project will build without OpenCV (using fallback processing), but edge detection requires OpenCV.
+
+**Quick Setup Check:** Run `./setup.sh` to verify your environment.
 
 ## Web Viewer
 
