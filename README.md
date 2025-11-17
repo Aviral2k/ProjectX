@@ -1,4 +1,5 @@
 # Real-Time Edge Detection Viewer (Android + OpenCV C++ + OpenGL ES + Web/TypeScript)
+![Uploading image.png…]()
 
 This repository contains a time-boxed implementation scaffold of the assignment:
 
